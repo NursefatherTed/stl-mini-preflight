@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stl-mini-preflight"
+version = "0.1.0"
+description = "Headless Python CLI for 3D-printable miniature STL QA (MP001-MP006)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "trimesh>=4.0",
+    "numpy>=1.24",
+    "networkx>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+stl-mini-preflight = "stl_mini_preflight.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
